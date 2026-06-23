@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f4f0; padding: 24px; width: 780px; }
+  .paso-card { background: #fff; border: 0.5px solid #ddd; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+  .paso-header { display: flex; align-items: center; gap: 12px; margin-bottom: .75rem; }
+  .paso-num { min-width: 32px; height: 32px; border-radius: 50%; background: #8B1A1A; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; font-weight: 500; }
+  .paso-title { font-size: 15px; font-weight: 500; color: #1a1a1a; }
+  .paso-body { font-size: 14px; color: #555; line-height: 1.6; padding-left: 44px; }
+  .alerta { background: #FFF8F0; border: 0.5px solid #E09050; border-radius: 8px; padding: .75rem 1rem; display: flex; gap: 10px; align-items: flex-start; margin-top: .75rem; }
+  .alerta-icon { color: #854F0B; font-size: 18px; margin-top: 1px; font-weight: bold; }
+  .alerta span { font-size: 13px; color: #633806; line-height: 1.5; }
+  .info-row { display: flex; gap: 8px; align-items: flex-start; margin-top: 6px; }
+  .info-icon { color: #185FA5; font-size: 16px; margin-top: 2px; min-width: 18px; }
+  .info-row span { font-size: 13px; color: #555; line-height: 1.5; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 20px; margin-left: 8px; }
+  .badge-warn { background: #FAEEDA; color: #633806; }
+  .badge-ok { background: #EAF3DE; color: #27500A; }
+  .sim-wrap { background: #f0efe9; border-radius: 12px; padding: 1rem; margin: 1rem 0; }
+  .sim-label { font-size: 11px; font-weight: 500; color: #888; text-transform: uppercase; letter-spacing: .06em; margin-bottom: .6rem; }
+  .sim-box { background: #fff; border: 0.5px solid #ddd; border-radius: 8px; overflow: hidden; font-size: 13px; }
+  .sim-bar { background: #8B1A1A; color: #fff; padding: 6px 12px; font-size: 12px; font-weight: 500; }
+  .sim-body { padding: 12px 14px; }
+  .sim-row { display: flex; gap: 8px; margin-bottom: 4px; font-size: 12px; color: #666; }
+  .sim-row strong { color: #1a1a1a; font-weight: 500; }
+  .sim-btn { display: inline-block; background: #8B1A1A; color: #fff; font-size: 12px; padding: 5px 14px; border-radius: 8px; margin-top: 8px; }
+  .sim-btn-ghost { display: inline-block; background: #f0efe9; color: #666; font-size: 12px; padding: 5px 14px; border-radius: 8px; margin-top: 8px; margin-right: 6px; border: 0.5px solid #ddd; }
+  .sim-layout { display: grid; grid-template-columns: 1fr 160px; gap: 0; }
+  .sim-main { padding: 12px 14px; border-right: 0.5px solid #eee; }
+  .sim-side { padding: 12px 10px; background: #f8f8f6; }
+  .sim-nav-grid { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .sim-nav-btn { width: 24px; height: 24px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; }
+  .nav-done { background: #EAF3DE; color: #27500A; }
+  .nav-curr { background: #8B1A1A; color: #fff; }
+  .nav-pend { background: #fff; border: 0.5px solid #ddd; color: #888; }
+  .sim-opt { display: flex; align-items: center; gap: 6px; margin-top: 5px; font-size: 12px; color: #1a1a1a; }
+  .callout { display: flex; gap: 6px; align-items: flex-start; background: #E6F1FB; border-radius: 8px; padding: 6px 10px; margin-top: 8px; }
+  .callout span { font-size: 12px; color: #0C447C; line-height: 1.4; }
+  .header-main { background: #8B1A1A; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 10px; }
+  .legend-item { display: flex; align-items: center; gap: 4px; margin-top: 4px; }
+  .legend-box { width: 12px; height: 12px; border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<div class="header-main">
+  <div style="background:rgba(255,255,255,0.2);border-radius:8px;padding:8px;display:flex;align-items:center;justify-content:center;">
+    <svg width="22" height="22" fill="none" stroke="#fff" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+  </div>
+  <div>
+    <div style="color:#fff;font-size:16px;font-weight:500">Cómo resolver un cuestionario en línea</div>
+    <div style="color:#ffcccc;font-size:13px">Moodle — Campus virtual UNQ</div>
+  </div>
+</div>
+
+<div class="paso-card">
+  <div class="paso-header">
+    <div class="paso-num">1</div>
+    <div class="paso-title">Antes de comenzar <span class="badge badge-warn">⏱ Importante</span></div>
+  </div>
+  <div class="paso-body">
+    <div class="info-row"><span class="info-icon">🌐</span><span>Usá un <strong>navegador actualizado</strong>. Versiones desactualizadas pueden causar problemas de visualización.</span></div>
+    <div class="info-row"><span class="info-icon">📅</span><span>Verificá la fecha y hora de apertura y cierre del cuestionario antes de iniciar.</span></div>
+    <div class="info-row"><span class="info-icon">🔁</span><span>Cada cuestionario tiene un número limitado de intentos. Generalmente es solo uno.</span></div>
+    <div class="alerta">
+      <span class="alerta-icon">⚠</span>
+      <span>Una vez que abrís el cuestionario, el tiempo empieza a correr. No hay forma de pausarlo ni de retomar el intento si se cierra la sesión.</span>
+    </div>
+  </div>
+</div>
+
+<div class="paso-card">
+  <div class="paso-header">
+    <div class="paso-num">2</div>
+    <div class="paso-title">Iniciar el cuestionario</div>
+  </div>
+  <div class="paso-body">
+    <div class="info-row"><span class="info-icon">👆</span><span>Hacé clic en <strong>"Previsualizar el cuestionario"</strong> y luego en <strong>"Comenzar el intento"</strong>.</span></div>
+  </div>
+  <div class="sim-wrap">
+    <div class="sim-label">Vista de ejemplo — pantalla de inicio</div>
+    <div class="sim-box">
+      <div class="sim-bar">Cuestionario — Clase 2</div>
+      <div class="sim-body">
+        <div style="font-size:13px;font-weight:500;color:#1a1a1a;margin-bottom:8px">Cuestionario de la clase 2</div>
+        <div style="font-size:12px;color:#666;margin-bottom:8px;line-height:1.5">Este cuestionario evalúa los contenidos de la clase 2. Se recomienda leer todo el material antes de comenzar.</div>
+        <div class="sim-row"><span>Intentos permitidos:</span><strong>1</strong></div>
+        <div class="sim-row"><span>Apertura:</span><strong>lunes 10 de junio, 18:00</strong></div>
+        <div class="sim-row"><span>Cierre:</span><strong>lunes 10 de junio, 23:59</strong></div>
+        <div class="sim-row"><span>Límite de tiempo:</span><strong>1 hora</strong></div>
+        <div style="margin-top:10px">
+          <span class="sim-btn">Previsualizar el cuestionario</span>
+        </div>
+        <div class="callout" style="margin-top:10px">
+          <span style="font-size:14px">ℹ</span>
+          <span>Hacé clic en "Previsualizar el cuestionario" y luego en "Comenzar el intento" para iniciar.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="paso-card">
+  <div class="paso-header">
+    <div class="paso-num">3</div>
+    <div class="paso-title">Durante la resolución</div>
+  </div>
+  <div class="paso-body">
+    <div class="info-row"><span class="info-icon">⊞</span><span>Dependiendo la configuración realizada por el docente, la navegación puede ser <strong>secuencial o libre</strong>. En caso de navegación secuencial, debés responder las preguntas en orden. Si es libre, podés moverte entre preguntas sin restricciones.</span></div>
+    <div class="info-row"><span class="info-icon">⏱</span><span>El <strong>tiempo restante</strong> se muestra en todo momento en la barra lateral.</span></div>
+    <div class="info-row"><span class="info-icon">✓</span><span>Podés usar el botón <strong>"Comprobar"</strong> en algunas preguntas, pero ojo: descuenta puntos de la calificación final.</span></div>
+    <div class="alerta">
+      <span class="alerta-icon">⚠</span>
+      <span>Si el tiempo se agota sin que hayas enviado el cuestionario, el intento se cierra automáticamente y no podrás modificar las respuestas.</span>
+    </div>
+  </div>
+  <div class="sim-wrap">
+    <div class="sim-label">Vista de ejemplo — pregunta en curso</div>
+    <div class="sim-box">
+      <div class="sim-bar">Cuestionario — Clase 2</div>
+      <div class="sim-layout">
+        <div class="sim-main">
+          <div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:10px">
+            <div style="background:#f8f8f6;border-radius:8px;padding:4px 8px;min-width:70px;border:0.5px solid #eee">
+              <div style="font-size:11px;color:#888">Pregunta</div>
+              <div style="font-size:14px;font-weight:500;color:#1a1a1a">3</div>
+              <div style="font-size:11px;color:#888">Puntaje: 1,00</div>
+            </div>
+            <div style="font-size:13px;color:#1a1a1a;line-height:1.5">¿Cuál de los siguientes es un repositorio institucional de la UNQ?</div>
+          </div>
+          <div style="font-size:12px;color:#888;margin-bottom:6px">Seleccioná una opción:</div>
+          <div class="sim-opt">○ <span>a. Wikipedia</span></div>
+          <div class="sim-opt" style="color:#27500A;font-weight:500">● <span>b. RIDAA–UNQ</span></div>
+          <div class="sim-opt">○ <span>c. Google Académico</span></div>
+          <div class="sim-opt">○ <span>d. Scribd</span></div>
+          <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+            <span class="sim-btn-ghost" style="margin-top:0">Página anterior</span>
+            <span class="sim-btn" style="margin-top:0">Siguiente página</span>
+          </div>
+        </div>
+        <div class="sim-side">
+          <div style="font-size:11px;font-weight:500;color:#888;margin-bottom:6px">Navegación</div>
+          <div class="sim-nav-grid">
+            <div class="sim-nav-btn nav-done">1</div>
+            <div class="sim-nav-btn nav-done">2</div>
+            <div class="sim-nav-btn nav-curr">3</div>
+            <div class="sim-nav-btn nav-pend">4</div>
+            <div class="sim-nav-btn nav-pend">5</div>
+            <div class="sim-nav-btn nav-pend">6</div>
+            <div class="sim-nav-btn nav-pend">7</div>
+            <div class="sim-nav-btn nav-pend">8</div>
+            <div class="sim-nav-btn nav-pend">9</div>
+            <div class="sim-nav-btn nav-pend">10</div>
+          </div>
+          <div style="margin-top:12px;font-size:11px;color:#888">Tiempo restante</div>
+          <div style="font-size:16px;font-weight:500;color:#8B1A1A;margin-top:2px">0:45:32</div>
+          <div style="margin-top:10px">
+            <div class="sim-btn" style="font-size:11px;padding:4px 8px;display:block;text-align:center;margin-top:4px">Terminar intento</div>
+          </div>
+          <div style="margin-top:8px">
+            <div class="legend-item"><div class="legend-box" style="background:#EAF3DE"></div><span style="font-size:11px;color:#666">Respondida</span></div>
+            <div class="legend-item"><div class="legend-box" style="background:#8B1A1A"></div><span style="font-size:11px;color:#666">Actual</span></div>
+            <div class="legend-item"><div class="legend-box" style="background:#fff;border:0.5px solid #ddd"></div><span style="font-size:11px;color:#666">Sin responder</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="paso-card">
+  <div class="paso-header">
+    <div class="paso-num">4</div>
+    <div class="paso-title">Finalizar y enviar <span class="badge badge-warn">No omitir</span></div>
+  </div>
+  <div class="paso-body">
+    <div class="info-row"><span class="info-icon">📤</span><span>Cuando termines, hacé clic en <strong>"Terminar intento"</strong> para ver el resumen de tus respuestas.</span></div>
+    <div class="info-row"><span class="info-icon">✓</span><span>Revisá el estado de cada pregunta y luego presioná <strong>"Enviar todo y terminar"</strong>.</span></div>
+    <div class="info-row"><span class="info-icon">⚠</span><span>Confirmá el envío en la ventana emergente. Una vez confirmado, no podés cambiar las respuestas.</span></div>
+    <div class="alerta">
+      <span class="alerta-icon">⚠</span>
+      <span>Si no aparece el botón "Enviar todo y terminar", puede deberse a que el navegador no está actualizado o a que la sesión del campus se cerró. Actualizá el navegador e ingresá nuevamente.</span>
+    </div>
+  </div>
+</div>
+
+<div class="paso-card">
+  <div class="paso-header">
+    <div class="paso-num">5</div>
+    <div class="paso-title">Después del envío <span class="badge badge-ok">Listo</span></div>
+  </div>
+  <div class="paso-body">
+    <div class="info-row"><span class="info-icon">⭐</span><span>Según la configuración realizada por el equipo docente, la retroalimentación y calificación se podría ver inmediatamente después de haber realizado el intento, durante el tiempo que esté abierto el cuestionario o, luego de la fecha de cierre.</span></div>
+    <div class="info-row"><span class="info-icon">⏳</span><span>Si hay preguntas abiertas o de ensayo, deberás esperar la corrección del docente para conocer la nota final.</span></div>
+  </div>
+</div>
+
+</body>
+</html>
